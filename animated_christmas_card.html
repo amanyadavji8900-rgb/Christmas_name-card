@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Animated Christmas Card</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at 50% 15%,#244b54 0,#102b36 42%,#071821 100%)}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+.card{position:relative;width:min(92vw,440px);padding:30px 24px 26px;text-align:center;border:1px solid #e7c978;border-radius:24px;background:linear-gradient(145deg,rgba(15,70,58,.96),rgba(5,37,39,.97));box-shadow:0 20px 70px #0009,inset 0 0 35px #d6b85a22;z-index:1}
+.card:before{content:"";position:absolute;inset:9px;border:1px solid #d9bd70;border-radius:17px;pointer-events:none}
+.topline{color:#f5d98b;letter-spacing:5px;font:12px Arial,sans-serif}
+h1{margin:12px 0 0;font-size:clamp(38px,10vw,54px);line-height:1;color:#ffe6a0;text-shadow:0 3px 0 #9a622c,0 0 20px #ffd76a88}
+.subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#e8f3e9;margin-top:8px}
+.tree{font-size:104px;line-height:1.25;margin:10px 0 0;filter:drop-shadow(0 8px 8px #0007);animation:sway 3s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+.greeting{font-size:23px;color:#fff0c6;margin:7px 0 8px}
+.name{color:#ffd66e;font-weight:bold;text-shadow:0 0 12px #ffcf5b}
+.message{font:14px/1.6 Arial,sans-serif;color:#e0eeee;margin:0 auto 18px;max-width:310px}
+.controls{position:relative;z-index:2;display:flex;gap:8px;margin:0 auto 12px;max-width:330px}
+input{min-width:0;flex:1;padding:12px 13px;border-radius:999px;border:1px solid #d8bd76;background:#ffffff12;color:white;outline:none;font-size:14px}
+input::placeholder{color:#c9d6d1}
+button{border:0;border-radius:999px;padding:0 17px;background:linear-gradient(#ffe6a0,#d9a844);color:#34230c;font-weight:bold;cursor:pointer}
+button:active{transform:scale(.96)}
+.footer{font:11px Arial,sans-serif;letter-spacing:2px;color:#d8c58f;margin-top:13px}
+.star{position:absolute;color:#ffdf83;animation:twinkle 1.8s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
+@media(max-width:380px){.card{padding:25px 18px}.tree{font-size:88px}.greeting{font-size:20px}}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main class="card">
+  <span class="star" style="top:35px;left:35px">✦</span><span class="star" style="top:62px;right:36px;animation-delay:.7s">✧</span>
+  <div class="topline">SEASON'S GREETINGS</div>
+  <h1>Merry<br>Christmas!</h1>
+  <div class="subtitle">✧ JOY • LOVE • PEACE ✧</div>
+  <div class="tree">🎄</div>
+  <div class="greeting">Dear <span class="name" id="cardName">Friend</span>,</div>
+  <p class="message">May your Christmas sparkle with moments of love, laughter and goodwill. Wishing you happiness today and throughout the New Year!</p>
+  <div class="controls">
+    <input id="nameInput" type="text" maxlength="24" placeholder="Apna naam likhein..." aria-label="Naam likhein">
+    <button id="changeBtn">Change</button>
+  </div>
+  <div class="footer">MADE WITH ♥ FOR YOU</div>
+</main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<65;i++){
+ const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.5?'❄':'·';
+ f.style.left=Math.random()*100+'%'; f.style.fontSize=(8+Math.random()*15)+'px';
+ f.style.animationDuration=(6+Math.random()*11)+'s'; f.style.animationDelay=(-Math.random()*15)+'s';
+ snow.appendChild(f);
+}
+function changeName(){
+ const input=document.getElementById('nameInput');
+ const name=input.value.trim();
+ document.getElementById('cardName').textContent=name || 'Friend';
+}
+document.getElementById('changeBtn').addEventListener('click',changeName);
+document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')changeName()});
+</script>
+</body>
+</html>

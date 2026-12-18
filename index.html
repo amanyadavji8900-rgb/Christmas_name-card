@@ -1,66 +1,111 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Animated Christmas Card</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Magic 2026</title>
 <style>
-*{box-sizing:border-box} body{margin:0;min-height:100vh;display:grid;place-items:center;overflow:hidden;font-family:Georgia,serif;color:#fff;background:radial-gradient(circle at 50% 15%,#244b54 0,#102b36 42%,#071821 100%)}
-.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
-.flake{position:absolute;top:-12px;color:#fff;opacity:.85;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@import url('https://fonts.googleapis.com/css2?family=Great+Vibes&family=Hind:wght@400;600;700&family=Cormorant+Garamond:wght@600;700&display=swap');
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at top,#176344,#062c21 55%,#03150f);color:#fff8e6;font-family:Hind,Arial;min-height:100vh;overflow-x:hidden}
+.snow{position:fixed;inset:0;pointer-events:none;z-index:5;overflow:hidden}
+.flake{position:absolute;top:-20px;color:white;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
-.card{position:relative;width:min(92vw,440px);padding:30px 24px 26px;text-align:center;border:1px solid #e7c978;border-radius:24px;background:linear-gradient(145deg,rgba(15,70,58,.96),rgba(5,37,39,.97));box-shadow:0 20px 70px #0009,inset 0 0 35px #d6b85a22;z-index:1}
-.card:before{content:"";position:absolute;inset:9px;border:1px solid #d9bd70;border-radius:17px;pointer-events:none}
-.topline{color:#f5d98b;letter-spacing:5px;font:12px Arial,sans-serif}
-h1{margin:12px 0 0;font-size:clamp(38px,10vw,54px);line-height:1;color:#ffe6a0;text-shadow:0 3px 0 #9a622c,0 0 20px #ffd76a88}
-.subtitle{font:14px Arial,sans-serif;letter-spacing:2px;color:#e8f3e9;margin-top:8px}
-.tree{font-size:104px;line-height:1.25;margin:10px 0 0;filter:drop-shadow(0 8px 8px #0007);animation:sway 3s ease-in-out infinite}
-@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
-.greeting{font-size:23px;color:#fff0c6;margin:7px 0 8px}
-.name{color:#ffd66e;font-weight:bold;text-shadow:0 0 12px #ffcf5b}
-.message{font:14px/1.6 Arial,sans-serif;color:#e0eeee;margin:0 auto 18px;max-width:310px}
-.controls{position:relative;z-index:2;display:flex;gap:8px;margin:0 auto 12px;max-width:330px}
-input{min-width:0;flex:1;padding:12px 13px;border-radius:999px;border:1px solid #d8bd76;background:#ffffff12;color:white;outline:none;font-size:14px}
-input::placeholder{color:#c9d6d1}
-button{border:0;border-radius:999px;padding:0 17px;background:linear-gradient(#ffe6a0,#d9a844);color:#34230c;font-weight:bold;cursor:pointer}
-button:active{transform:scale(.96)}
-.footer{font:11px Arial,sans-serif;letter-spacing:2px;color:#d8c58f;margin-top:13px}
-.star{position:absolute;color:#ffdf83;animation:twinkle 1.8s ease-in-out infinite alternate}
-@keyframes twinkle{from{opacity:.25;transform:scale(.7)}to{opacity:1;transform:scale(1.2)}}
-@media(max-width:380px){.card{padding:25px 18px}.tree{font-size:88px}.greeting{font-size:20px}}
+header{text-align:center;padding:18px 8px;color:#f1d27b;letter-spacing:3px;font-size:12px}
+main{max-width:720px;margin:10px auto;padding:12px}
+.page{position:relative;text-align:center;padding:30px 17px;border:1px solid #e8c66a;border-radius:25px;background:linear-gradient(145deg,#10523c,#05251b);box-shadow:0 15px 50px #0008;min-height:70vh}
+.page:before{content:"";position:absolute;inset:8px;border:1px solid #d9b75c55;border-radius:18px;pointer-events:none}
+.hidden{display:none}
+.small{color:#f3d47b;letter-spacing:3px;font-size:12px}
+.script{font-family:'Great Vibes',cursive;color:#f4d77d;font-size:clamp(48px,12vw,78px);margin:8px 0;text-shadow:0 0 20px #f5d67b66}
+h1,h2{font-family:'Cormorant Garamond',serif;color:#f4d77d}
+h1{font-size:clamp(30px,7vw,46px);margin:8px}
+h2{font-size:32px}
+.tree{font-size:105px;animation:sway 3s infinite}
+@keyframes sway{50%{transform:rotate(3deg) scale(1.04)}}
+p{line-height:1.8;font-size:17px}
+.en{font-family:Georgia,serif;color:#fff4d5}
+.hi{font-size:20px;color:#f4e4bd}
+.date{display:inline-block;border:1px solid #e8c66a;border-radius:12px;padding:10px 14px;margin:12px 0;color:#ffe7a5;font-size:14px}
+.count{display:flex;justify-content:center;gap:8px;margin:12px}
+.count span{background:#031b14;border:1px solid #c9a64e;border-radius:10px;padding:8px;min-width:65px}
+.count b{display:block;color:#f4d77d;font-size:23px}
+input{width:90%;max-width:310px;padding:13px;border-radius:30px;border:1px solid #e8c66a;background:#05251b;color:white;text-align:center;font-size:16px;margin:12px}
+button{border:1px solid #f3d47b;border-radius:30px;padding:12px 19px;margin:6px;background:linear-gradient(120deg,#f6df9b,#c89c3b);color:#123426;font-weight:bold;font-size:14px}
+button.alt{background:transparent;color:#f9e6ae}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:25px}
+.dots{color:#e8c66a;letter-spacing:7px}
+.gift{font-size:75px;animation:bounce 2s infinite}
+@keyframes bounce{50%{transform:translateY(-10px)}}
+footer{text-align:center;color:#d8c99e;font-size:11px;padding:20px}
 </style>
 </head>
 <body>
 <div class="snow" id="snow"></div>
-<main class="card">
-  <span class="star" style="top:35px;left:35px">✦</span><span class="star" style="top:62px;right:36px;animation-delay:.7s">✧</span>
-  <div class="topline">SEASON'S GREETINGS</div>
-  <h1>Merry<br>Christmas!</h1>
-  <div class="subtitle">✧ JOY • LOVE • PEACE ✧</div>
-  <div class="tree">🎄</div>
-  <div class="greeting">Dear <span class="name" id="cardName">Friend</span>,</div>
-  <p class="message">May your Christmas sparkle with moments of love, laughter and goodwill. Wishing you happiness today and throughout the New Year!</p>
-  <div class="controls">
-    <input id="nameInput" type="text" maxlength="24" placeholder="Apna naam likhein..." aria-label="Naam likhein">
-    <button id="changeBtn">Change</button>
-  </div>
-  <div class="footer">MADE WITH ♥ FOR YOU</div>
+<header>✦ THE ROYAL CHRISTMAS EDITION ✦</header>
+<main>
+<section class="page" id="p1">
+<div class="small">LOVE • PEACE • HAPPINESS</div>
+<div class="tree">🎄</div>
+<div class="script">Merry Christmas</div>
+<h1>खुशियों का त्योहार</h1>
+<p class="en">May your home shine with love, your heart glow with happiness and your dreams come true.</p>
+<p class="hi">आपका घर खुशियों से रोशन रहे, दिल प्यार से भरा रहे और हर सपना पूरा हो।</p>
+<div class="date">आज / TODAY: <b id="today"></b><br>🎄 CHRISTMAS: <b>25 December 2026</b></div>
+<div class="count" id="count"></div>
+<input id="name" placeholder="अपना नाम लिखें / Your Name" maxlength="28">
+<br>
+<button onclick="begin()">✨ Begin the Magic</button>
+<button class="alt" onclick="music()">♫ Music ON / OFF</button>
+<p id="musicText" style="font-size:12px">संगीत शुरू करने के लिए टैप करें</p>
+<div class="nav"><span></span><span class="dots">● ○ ○</span><button onclick="go(2)">Next →</button></div>
+</section>
+
+<section class="page hidden" id="p2">
+<div class="small">A MESSAGE FROM THE HEART</div>
+<h2>Beautiful Christmas Wishes</h2>
+<div class="script">Spread the Love</div>
+<p class="en">“Christmas is not just a day, it is a feeling of kindness, hope and togetherness.”</p>
+<p class="hi">“क्रिसमस सिर्फ एक दिन नहीं, प्यार बाँटने और अपनों के साथ मुस्कुराने का एहसास है।”</p>
+<div class="script">❧ ✦ ❧</div>
+<p class="en">“May every little light remind you that even the darkest night can shine.”</p>
+<p class="hi">“हर छोटी रोशनी आपको याद दिलाए कि अँधेरी रात में भी उम्मीद चमक सकती है।”</p>
+<h2 id="wishName">आपके लिए ढेर सारी शुभकामनाएँ ❤️</h2>
+<button onclick="share()">♡ Share on WhatsApp</button>
+<div class="nav"><button class="alt" onclick="go(1)">← Back</button><span class="dots">○ ● ○</span><button onclick="go(3)">Next →</button></div>
+</section>
+
+<section class="page hidden" id="p3">
+<div class="small">A LITTLE SURPRISE FOR YOU</div>
+<h2>Your Gift of Happiness</h2>
+<div class="gift">🎁✨🎁</div>
+<div class="script">A Wish For You!</div>
+<p class="en">May your days be merry, your dreams come true, and the New Year bring fresh beginnings.</p>
+<p class="hi">आपके दिन खुशियों से भरे हों, सपने सच हों और नया साल नई उम्मीदें लेकर आए।</p>
+<h2 id="giftName">ढेर सारा प्यार ❤️</h2>
+<div class="date">🎄 Merry Christmas · 25 December 2026 🎄</div>
+<button onclick="share()">Share the Magic ♡</button>
+<button class="alt" onclick="music()">♫ Music ON / OFF</button>
+<div class="nav"><button class="alt" onclick="go(2)">← Back</button><span class="dots">○ ○ ●</span><button onclick="go(1)">Start Again ↻</button></div>
+</section>
 </main>
+<footer>MADE WITH ❤️ · SPREAD LOVE, PEACE & JOY</footer>
 <script>
-const snow=document.getElementById('snow');
-for(let i=0;i<65;i++){
- const f=document.createElement('span'); f.className='flake'; f.textContent=Math.random()>.5?'❄':'·';
- f.style.left=Math.random()*100+'%'; f.style.fontSize=(8+Math.random()*15)+'px';
- f.style.animationDuration=(6+Math.random()*11)+'s'; f.style.animationDelay=(-Math.random()*15)+'s';
- snow.appendChild(f);
-}
-function changeName(){
- const input=document.getElementById('nameInput');
- const name=input.value.trim();
- document.getElementById('cardName').textContent=name || 'Friend';
-}
-document.getElementById('changeBtn').addEventListener('click',changeName);
-document.getElementById('nameInput').addEventListener('keydown',e=>{if(e.key==='Enter')changeName()});
+let page=1,who="My Dear Friend",ctx=null,on=false,loop=null,index=0;
+let tunes=[
+[523,659,784,659,587,698,880,698],
+[659,784,988,784,698,880,1047,880],
+[523,659,784,1047,988,880,784,659]
+];
+function snow(){for(let i=0;i<45;i++){let f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✦';f.style.left=Math.random()*100+'%';f.style.animationDuration=(7+Math.random()*12)+'s';f.style.animationDelay=(-Math.random()*15)+'s';f.style.fontSize=(9+Math.random()*13)+'px';document.getElementById('snow').appendChild(f)}}
+function dateUpdate(){let d=new Date();document.getElementById('today').textContent=d.toLocaleDateString('en-IN',{day:'2-digit',month:'long',year:'numeric'});let diff=new Date('2026-12-25T00:00:00')-d;let el=document.getElementById('count');if(diff>0){let days=Math.floor(diff/86400000),hours=Math.floor(diff%86400000/3600000),mins=Math.floor(diff%3600000/60000);el.innerHTML='<span><b>'+days+'</b>Days</span><span><b>'+hours+'</b>Hours</span><span><b>'+mins+'</b>Minutes</span>'}else{el.innerHTML='<span><b>🎄</b>Christmas is here!</span>'}}
+function music(){if(on){on=false;clearTimeout(loop);if(ctx)ctx.suspend();document.getElementById('musicText').textContent='Music paused';return}try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();ctx.resume();on=true;play();document.getElementById('musicText').textContent='♫ Playing festive music'}catch(e){document.getElementById('musicText').textContent='Tap again to start music'}}
+function play(){if(!on)return;let a=ctx.createOscillator(),g=ctx.createGain(),arr=tunes[page-1];a.type=page===2?'sine':'triangle';a.frequency.value=arr[index++%arr.length];g.gain.setValueAtTime(.0001,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.12,ctx.currentTime+.03);g.gain.exponentialRampToValueAtTime(.0001,ctx.currentTime+.35);a.connect(g);g.connect(ctx.destination);a.start();a.stop(ctx.currentTime+.36);loop=setTimeout(play,page===3?300:450)}
+function go(n){document.getElementById('p'+page).classList.add('hidden');page=n;document.getElementById('p'+page).classList.remove('hidden');index=0;if(on){clearTimeout(loop);play()}window.scrollTo(0,0)}
+function begin(){who=document.getElementById('name').value.trim()||'My Dear Friend';document.getElementById('wishName').textContent='A special wish for '+who+' ❤️';document.getElementById('giftName').textContent=who+' के लिए ढेर सारा प्यार ❤️';if(!on)music();go(2)}
+function share(){let msg='🎄 Merry Christmas '+who+'! आपको और आपके परिवार को क्रिसमस की ढेर सारी शुभकामनाएँ! May your life be filled with love, peace and happiness. 🎁 '+location.href;window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank')}
+snow();dateUpdate();setInterval(dateUpdate,30000);
 </script>
 </body>
 </html>
